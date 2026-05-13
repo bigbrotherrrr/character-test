@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ফানি ক্যারেক্টার পেজ</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:linear-gradient(135deg,#ff512f,#dd2476);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.container{
+    width:90%;
+    max-width:800px;
+    background:#fff;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+h1{
+    text-align:center;
+    color:#e11d48;
+}
+
+select{
+    width:100%;
+    padding:15px;
+    font-size:18px;
+    border-radius:12px;
+    margin-top:15px;
+}
+
+.card{
+    display:none;
+    margin-top:20px;
+    text-align:center;
+}
+
+.card img{
+    width:150px;
+    height:150px;
+    border-radius:50%;
+    border:5px solid #ec4899;
+    object-fit:cover;
+}
+
+.traits{
+    margin-top:15px;
+    text-align:left;
+}
+
+.trait{
+    background:#ffe4e6;
+    padding:12px;
+    margin:8px 0;
+    border-radius:10px;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>😂 ফানি ক্যারেক্টার পেজ 😂</h1>
+
+<select id="personSelect" onchange="showProfile()">
+    <option value="">নাম নির্বাচন করুন</option>
+</select>
+
+<div class="card" id="card">
+    <img id="img" src="">
+    <h2 id="name"></h2>
+    <div id="traits"></div>
+</div>
+
+</div>
+
+<script>
+
+// 👉 FULL DATA (working image link)
+const people = {
+    said: {
+        name: "সাইদুজ্জামান",
+        img: "https://i.imgur.com/emDhRPm.jpeg",
+        traits: [
+            "😎 তেলবাজি লেভেল: 100%",
+            "🤝 অফিসে অতিরিক্ত ভাব নেওয়ার বিশেষজ্ঞ",
+            "📢 মিটিংয়ে কথা বলার স্কিল: 100%",
+            "🧠 কাজের চেয়ে উপদেশ বেশি দেয়",
+            "👑 প্রিন্সিপালের আশেপাশে সবসময় সক্রিয়"
+        ]
+    }
+};
+
+// dropdown fill
+const select = document.getElementById("personSelect");
+
+for(let key in people){
+    let opt = document.createElement("option");
+    opt.value = key;
+    opt.textContent = people[key].name;
+    select.appendChild(opt);
+}
+
+function showProfile(){
+
+    let val = select.value;
+    let card = document.getElementById("card");
+
+    if(!val){
+        card.style.display = "none";
+        return;
+    }
+
+    let data = people[val];
+
+    // image FIX (important)
+    const img = document.getElementById("img");
+    img.src = data.img;
+
+    document.getElementById("name").innerText = data.name;
+
+    let traitsDiv = document.getElementById("traits");
+    traitsDiv.innerHTML = "";
+
+    data.traits.forEach(t=>{
+        let div = document.createElement("div");
+        div.className = "trait";
+        div.innerText = t;
+        traitsDiv.appendChild(div);
+    });
+
+    card.style.display = "block";
+}
+</script>
+
+</body>
+</html>
